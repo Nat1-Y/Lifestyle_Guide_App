@@ -1,6 +1,6 @@
 # MindRead 📚
 
-A daily lifestyle book recommendation and micro-learning habit app designed to help users develop their minds quickly.
+A daily iplifestyle book recommendation and micro-learning habit app designed to help users develop their minds quickly.
 
 ## Features
 
