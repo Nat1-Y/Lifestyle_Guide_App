@@ -8,7 +8,7 @@ A daily lifestyle book recommendation and micro-learning habit app designed to h
 
 📖 **Daily Book Recommendations**2.ip - Get a "Today's Pick" tailored to your lifestyle with actionable takeaways
 
-⏱️ **Reading Timer** - Built-in focus timer with ambient sound and session tracking
+⏱️ **Reading Timer**3.read - Built-in focus timer with ambient sound and session tracking
 
 🔥 **Streak Tracking** - Track your daily reading streak, total minutes learned, and completed books
 
