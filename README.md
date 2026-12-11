@@ -10,7 +10,7 @@ A daily lifestyle book recommendation and micro-learning habit app designed to h
 
 ⏱️ **Reading Timer**3.read - Built-in focus timer with ambient sound and session tracking
 
-🔥 **Streak Tracking** - Track your daily reading streak, total minutes learned, and completed books
+🔥 **Streak Tracking**4.streak - Track your daily reading streak, total minutes learned, and completed books
 
 📝 **Personal Library** - Organize books into "Reading Now," "Want to Read," and "Completed" shelves
 
