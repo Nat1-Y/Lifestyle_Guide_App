@@ -4,7 +4,7 @@ A daily lifestyle book recommendation and micro-learning habit app designed to h
 
 ## Features
 
-✨ **Smart Onboarding Quiz** - Personalized book recommendations based on your available time, daily routine, mood, and learning preferences
+✨ **Smart Onboarding Quiz** 1.app - Personalized book recommendations based on your available time, daily routine, mood, and learning preferences
 
 📖 **Daily Book Recommendations** - Get a "Today's Pick" tailored to your lifestyle with actionable takeaways
 
