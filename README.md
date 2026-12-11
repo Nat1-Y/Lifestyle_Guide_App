@@ -16,7 +16,7 @@ A daily lifestyle book recommendation and micro-learning habit app designed to h
 
 💡 **Action Notes** - Quick 1-sentence takeaway notes for each book to retain what you learn
 
-🎨 **Calm Editorial Design** - Clean, distraction-free interface with warm off-white background and thoughtful typography
+🎨 **Calm Editorial Design** quick 1 - Clean, distraction-free interface with warm off-white background and thoughtful typography
 
 ## Tech Stack
 
