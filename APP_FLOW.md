@@ -1,7 +1,9 @@
 # MindRead - Application Flow & Architecture 🗺️
 
 ## Visual Application Flow
+
 image
+
 ``` chart
 ┌─────────────────────────────────────────────────────────────────┐
 │                        App.jsx (Main Entry)                      │
@@ -23,6 +25,7 @@ image
 ```
 
 ---
+now
 
 ## 1. Onboarding Flow 🎯
 
