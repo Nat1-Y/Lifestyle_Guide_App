@@ -1,6 +1,6 @@
 # MindRead - Deployment Guide 🚀
 
-## Quick Deploy Options
+## Quick Deploy Options 1
 
 MindRead is a static React app that can be deployed to various platforms. Here are the easiest options:
 
