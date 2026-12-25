@@ -3,18 +3,80 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-warm-white text-charcoal antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  :root {
+    color-scheme: light;
+    --paper: 250 248 245;
+    --card: 255 255 255;
+    --ink: 44 44 44;
+    --muted: 104 98 90;
+    --line: 226 219 208;
+    --amber: 212 165 116;
+    --accent: 135 85 30;
+    --chart: 176 118 56;
+    --danger: 170 45 35;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  :root.dark {
+    color-scheme: dark;
+    --paper: 27 25 23;
+    --card: 38 35 32;
+    --ink: 237 232 224;
+    --muted: 172 164 153;
+    --line: 64 58 52;
+    --amber: 212 165 116;
+    --accent: 226 183 136;
+    --chart: 203 150 96;
+    --danger: 240 140 125;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3 {
     @apply font-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-card px-4 py-2 font-medium transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  /* Dark text on amber in both themes, for contrast */
+  .btn-main {
+    @apply border-amber bg-amber text-[#2C2C2C] hover:border-accent;
+  }
+  .link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent hover:underline;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-card p-5 sm:p-6;
+  }
+  .field {
+    @apply min-h-[44px] w-full rounded-lg border border-line bg-paper px-3 py-2 text-base text-ink placeholder:text-muted;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .chip {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 hover:border-accent;
+  }
+  .chip-on {
+    @apply border-accent bg-amber/20 font-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
