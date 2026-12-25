@@ -1,200 +1,119 @@
-import { useState, useEffect, useRef } from 'react';
-import { X, Play, Pause, Check, Volume2, VolumeX } from 'lucide-react';
-import { saveReadingSession } from '../utils/localStorage';
+import { useEffect, useRef, useState } from 'react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { playChime, primeAudio, startNoise, stopNoise } from '../utils/audio';
+import { elapsedMs, formatElapsed } from '../utils/timer';
+import { useNow } from '../hooks/useAppData';
+import Dialog from './Dialog';
 
-const ReadingTimer = ({ book, onClose, onComplete }) => {
-  const [isRunning, setIsRunning] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const intervalRef = useRef(null);
-  const audioRef = useRef(null);
+const RADIUS = 88;
+const LENGTH = 2 * Math.PI * RADIUS;
+
+// Keeps the screen on while the timer runs, where the browser supports it.
+const useWakeLock = (active) => {
+  useEffect(() => {
+    if (!active || !navigator.wakeLock) return undefined;
+    let lock = null;
+    let done = false;
+    const request = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const next = await navigator.wakeLock.request('screen');
+        if (done) next.release();
+        else lock = next;
+      } catch { /* refused, for example on low battery */ }
+    };
+    request();
+    document.addEventListener('visibilitychange', request);
+    return () => {
+      done = true;
+      document.removeEventListener('visibilitychange', request);
+      lock?.release();
+    };
+  }, [active]);
+};
+
+// Stays mounted while minimised so the sound and the goal chime carry on.
+const ReadingTimer = ({ timer, book, open, onOpen, onMinimise, onToggle, onFinish, onDiscard }) => {
+  const running = Boolean(timer.startedAt);
+  const now = useNow(running);
+  const [sound, setSound] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+
+  const elapsed = elapsedMs(timer, now);
+  const goalMs = timer.goalMinutes * 60000;
+  const reached = elapsed >= goalMs;
+  const wasReached = useRef(reached);
 
   useEffect(() => {
-    if (isRunning) {
-      intervalRef.current = setInterval(() => {
-        setElapsedSeconds(prev => prev + 1);
-      }, 1000);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    }
+    if (reached && !wasReached.current) playChime();
+    wasReached.current = reached;
+  }, [reached]);
 
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isRunning]);
-
-  // Simple ambient sound generation using Web Audio API
   useEffect(() => {
-    if (soundEnabled && !audioRef.current) {
-      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(220, audioContext.currentTime); // A3 note
-      gainNode.gain.setValueAtTime(0.05, audioContext.currentTime); // Very low volume
-      
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      oscillator.start();
-      
-      audioRef.current = { oscillator, audioContext };
-    } else if (!soundEnabled && audioRef.current) {
-      audioRef.current.oscillator.stop();
-      audioRef.current.audioContext.close();
-      audioRef.current = null;
-    }
+    if (sound && running) startNoise();
+    else stopNoise();
+  }, [sound, running]);
+  useEffect(() => stopNoise, []);
 
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.oscillator.stop();
-        audioRef.current.audioContext.close();
-      }
-    };
-  }, [soundEnabled]);
+  useWakeLock(running);
 
-  const formatTime = (seconds) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const handleComplete = () => {
-    const session = {
-      bookId: book.id,
-      bookTitle: book.title,
-      minutes: Math.ceil(elapsedSeconds / 60),
-      seconds: elapsedSeconds
-    };
-    
-    saveReadingSession(session);
-    onComplete(session);
-  };
-
-  const progressPercentage = Math.min((elapsedSeconds / (book.timeRequired * 60)) * 100, 100);
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex min-h-[48px] w-full items-center justify-between gap-4 bg-amber px-4 py-2 text-left font-medium text-[#2C2C2C]"
+      >
+        <span className="truncate">{running ? 'Reading' : 'Paused'}: {book.title}</span>
+        <span className="tabular-nums">{formatElapsed(elapsed)}</span>
+      </button>
+    );
+  }
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-warm-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-amber/20 to-sage/20 p-6 relative">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-1 rounded-full hover:bg-white/50 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          
-          <h3 className="text-2xl font-serif text-charcoal mb-1">Reading Session</h3>
-          <p className="text-sm text-gray-600">{book.title}</p>
-        </div>
-
-        {/* Timer display */}
-        <div className="p-8 text-center">
-          <div className="relative inline-block mb-6">
-            {/* Circular progress */}
-            <svg className="w-48 h-48 transform -rotate-90">
-              <circle
-                cx="96"
-                cy="96"
-                r="88"
-                stroke="#E5E5E5"
-                strokeWidth="8"
-                fill="none"
-              />
-              <circle
-                cx="96"
-                cy="96"
-                r="88"
-                stroke="#D4A574"
-                strokeWidth="8"
-                fill="none"
-                strokeDasharray={`${2 * Math.PI * 88}`}
-                strokeDashoffset={`${2 * Math.PI * 88 * (1 - progressPercentage / 100)}`}
-                className="transition-all duration-300"
-                strokeLinecap="round"
-              />
-            </svg>
-            
-            {/* Time in center */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="text-5xl font-bold text-charcoal font-mono">
-                {formatTime(elapsedSeconds)}
-              </div>
-              <div className="text-sm text-gray-600 mt-1">
-                Goal: {book.timeRequired} min
-              </div>
-            </div>
-          </div>
-
-          {/* Progress bar */}
-          <div className="mb-6">
-            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-amber transition-all duration-300"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </div>
-            <p className="text-xs text-gray-600 mt-2">
-              {Math.ceil(elapsedSeconds / 60)} of {book.timeRequired} minutes
-            </p>
-          </div>
-
-          {/* Controls */}
-          <div className="flex justify-center gap-4 mb-6">
-            <button
-              onClick={() => setIsRunning(!isRunning)}
-              className="p-4 rounded-full bg-amber text-white hover:bg-amber/90 transition-colors shadow-lg"
-            >
-              {isRunning ? (
-                <Pause className="w-6 h-6" />
-              ) : (
-                <Play className="w-6 h-6" />
-              )}
-            </button>
-
-            <button
-              onClick={() => setSoundEnabled(!soundEnabled)}
-              className={`p-4 rounded-full border-2 transition-colors ${
-                soundEnabled
-                  ? 'border-sage bg-sage/10 text-sage'
-                  : 'border-gray-300 text-gray-600 hover:border-sage/50'
-              }`}
-            >
-              {soundEnabled ? (
-                <Volume2 className="w-6 h-6" />
-              ) : (
-                <VolumeX className="w-6 h-6" />
-              )}
-            </button>
-          </div>
-
-          {/* Complete button */}
-          <button
-            onClick={handleComplete}
-            disabled={elapsedSeconds < 60}
-            className={`w-full py-3 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${
-              elapsedSeconds >= 60
-                ? 'bg-green-600 text-white hover:bg-green-700'
-                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-            }`}
-          >
-            <Check className="w-5 h-5" />
-            Mark Session Complete
-          </button>
-          
-          {elapsedSeconds < 60 && (
-            <p className="text-xs text-gray-500 mt-2">
-              Read for at least 1 minute to track progress
-            </p>
-          )}
+    <Dialog title={book.title} onClose={onMinimise}>
+      <div className="relative mx-auto mb-6 w-48">
+        <svg viewBox="0 0 192 192" className="-rotate-90" aria-hidden="true">
+          <circle cx="96" cy="96" r={RADIUS} strokeWidth="8" fill="none" className="stroke-line" />
+          <circle
+            cx="96" cy="96" r={RADIUS} strokeWidth="8" fill="none" strokeLinecap="round"
+            className="stroke-chart"
+            strokeDasharray={LENGTH}
+            strokeDashoffset={LENGTH * (1 - Math.min(1, elapsed / goalMs))}
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span role="timer" className="text-4xl font-semibold tabular-nums">{formatElapsed(elapsed)}</span>
+          <span className="mt-1 text-sm text-muted">
+            {reached ? 'Goal reached' : `Goal: ${timer.goalMinutes} min`}
+          </span>
         </div>
       </div>
-    </div>
+
+      <div className="mb-3 grid grid-cols-2 gap-3">
+        <button type="button" className="btn" onClick={() => { primeAudio(); onToggle(); }}>
+          {running ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+          {running ? 'Pause' : 'Resume'}
+        </button>
+        <button type="button" className="btn" aria-pressed={sound} onClick={() => { primeAudio(); setSound(!sound); }}>
+          {sound ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+          {sound ? 'Sound on' : 'Sound off'}
+        </button>
+      </div>
+      <button type="button" className="btn btn-main w-full" onClick={onFinish}>Finish session</button>
+
+      <div className="mt-3 text-center">
+        {confirming ? (
+          <p className="text-sm">
+            Discard this session?{' '}
+            <button type="button" className="link ml-2 text-danger" onClick={onDiscard}>Discard</button>
+            <button type="button" className="link ml-4" onClick={() => setConfirming(false)}>Keep</button>
+          </p>
+        ) : (
+          <button type="button" className="link text-muted" onClick={() => setConfirming(true)}>Discard session</button>
+        )}
+      </div>
+    </Dialog>
   );
 };
 

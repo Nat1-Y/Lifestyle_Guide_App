@@ -3,7 +3,6 @@ export const booksDatabase = [
     id: 1,
     title: "Atomic Habits",
     author: "James Clear",
-    cover: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
     description: "Tiny changes, remarkable results. Transform your life through the compound effect of small habits.",
     timeRequired: 5,
     moods: ["habits", "practical", "quick-win"],
@@ -20,7 +19,6 @@ export const booksDatabase = [
     id: 2,
     title: "Deep Work",
     author: "Cal Newport",
-    cover: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=600&fit=crop",
     description: "Rules for focused success in a distracted world. Master the art of concentration.",
     timeRequired: 15,
     moods: ["focus", "practical", "deep-dive"],
@@ -37,7 +35,6 @@ export const booksDatabase = [
     id: 3,
     title: "The Psychology of Money",
     author: "Morgan Housel",
-    cover: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&h=600&fit=crop",
     description: "Timeless lessons on wealth, greed, and happiness. Understand the human side of finance.",
     timeRequired: 10,
     moods: ["business", "psychology", "inspiring"],
@@ -54,7 +51,6 @@ export const booksDatabase = [
     id: 4,
     title: "Thinking, Fast and Slow",
     author: "Daniel Kahneman",
-    cover: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&h=600&fit=crop",
     description: "Nobel Prize winner reveals how we think and make decisions. Mind-expanding insights.",
     timeRequired: 30,
     moods: ["psychology", "deep-dive"],
@@ -71,7 +67,6 @@ export const booksDatabase = [
     id: 5,
     title: "The Artist's Way",
     author: "Julia Cameron",
-    cover: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=600&fit=crop",
     description: "Unlock your creative blocks and discover your authentic voice through 12 transformative weeks.",
     timeRequired: 15,
     moods: ["creativity", "inspiring", "practical"],
@@ -88,15 +83,14 @@ export const booksDatabase = [
     id: 6,
     title: "Meditations",
     author: "Marcus Aurelius",
-    cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=600&fit=crop",
     description: "Ancient Stoic wisdom from a Roman emperor. Personal reflections on virtue and resilience.",
     timeRequired: 5,
     moods: ["focus", "inspiring", "quick-win"],
     routineSlots: ["morning-coffee", "before-bed"],
     format: "takeaways",
     takeaways: [
-      "You have power over your mind—not outside events. Realize this, and you will find strength",
-      "The obstacle is the way: turn challenges into opportunities",
+      "Your judgments are in your control; outside events are not",
+      "What stands in the way can become the way: use obstacles as material",
       "Live in the present moment; it's all you truly have"
     ],
     whyItFits: "Bite-sized wisdom perfect for daily reflection and grounding"
@@ -105,7 +99,6 @@ export const booksDatabase = [
     id: 7,
     title: "Range",
     author: "David Epstein",
-    cover: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop",
     description: "Why generalists triumph in a specialized world. Embrace diverse experience.",
     timeRequired: 20,
     moods: ["business", "inspiring", "deep-dive"],
@@ -122,7 +115,6 @@ export const booksDatabase = [
     id: 8,
     title: "The Power of Now",
     author: "Eckhart Tolle",
-    cover: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=600&fit=crop",
     description: "A guide to spiritual enlightenment through present-moment awareness.",
     timeRequired: 10,
     moods: ["focus", "inspiring"],
@@ -139,7 +131,6 @@ export const booksDatabase = [
     id: 9,
     title: "Shoe Dog",
     author: "Phil Knight",
-    cover: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=600&fit=crop",
     description: "The Nike founder's raw, honest memoir of building a global empire from nothing.",
     timeRequired: 25,
     moods: ["business", "inspiring"],
@@ -156,7 +147,6 @@ export const booksDatabase = [
     id: 10,
     title: "The War of Art",
     author: "Steven Pressfield",
-    cover: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
     description: "Break through creative resistance and do the work that matters. No excuses.",
     timeRequired: 5,
     moods: ["creativity", "practical", "quick-win"],
@@ -173,7 +163,6 @@ export const booksDatabase = [
     id: 11,
     title: "Sapiens",
     author: "Yuval Noah Harari",
-    cover: "https://images.unsplash.com/photo-1476357471311-43c0db9fb2b4?w=400&h=600&fit=crop",
     description: "A brief history of humankind, from Stone Age to Silicon Valley. Mind-expanding scope.",
     timeRequired: 30,
     moods: ["psychology", "deep-dive"],
@@ -190,7 +179,6 @@ export const booksDatabase = [
     id: 12,
     title: "The Midnight Library",
     author: "Matt Haig",
-    cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop",
     description: "A magical library between life and death where you can try out all your unlived lives.",
     timeRequired: 15,
     moods: ["fiction", "inspiring"],
@@ -207,7 +195,6 @@ export const booksDatabase = [
     id: 13,
     title: "Essentialism",
     author: "Greg McKeown",
-    cover: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop",
     description: "The disciplined pursuit of less. Do less, but better, by eliminating the non-essential.",
     timeRequired: 10,
     moods: ["focus", "practical", "quick-win"],
@@ -224,7 +211,6 @@ export const booksDatabase = [
     id: 14,
     title: "The 4-Hour Workweek",
     author: "Tim Ferriss",
-    cover: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=600&fit=crop",
     description: "Escape the 9-5, live anywhere, and join the new rich with lifestyle design.",
     timeRequired: 20,
     moods: ["business", "practical", "inspiring"],
@@ -241,7 +227,6 @@ export const booksDatabase = [
     id: 15,
     title: "Man's Search for Meaning",
     author: "Viktor E. Frankl",
-    cover: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400&h=600&fit=crop",
     description: "A psychiatrist's profound account of finding purpose in Nazi concentration camps.",
     timeRequired: 10,
     moods: ["psychology", "inspiring", "deep-dive"],
@@ -258,7 +243,6 @@ export const booksDatabase = [
     id: 16,
     title: "Creativity, Inc.",
     author: "Ed Catmull",
-    cover: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=600&fit=crop",
     description: "Pixar co-founder reveals how to build and sustain a creative culture.",
     timeRequired: 25,
     moods: ["business", "creativity", "inspiring"],
@@ -275,7 +259,6 @@ export const booksDatabase = [
     id: 17,
     title: "How to Win Friends and Influence People",
     author: "Dale Carnegie",
-    cover: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&h=600&fit=crop",
     description: "Timeless principles for human connection and persuasion. Still relevant 85+ years later.",
     timeRequired: 15,
     moods: ["practical", "quick-win", "psychology"],
@@ -292,7 +275,6 @@ export const booksDatabase = [
     id: 18,
     title: "The Alchemist",
     author: "Paulo Coelho",
-    cover: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop",
     description: "A shepherd's mystical journey to find his personal legend. Allegorical and inspiring.",
     timeRequired: 10,
     moods: ["fiction", "inspiring"],
@@ -309,7 +291,6 @@ export const booksDatabase = [
     id: 19,
     title: "Influence",
     author: "Robert Cialdini",
-    cover: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=400&h=600&fit=crop",
     description: "The psychology of persuasion. Six universal principles that move people to say yes.",
     timeRequired: 20,
     moods: ["psychology", "business", "practical"],
@@ -326,7 +307,6 @@ export const booksDatabase = [
     id: 20,
     title: "The Daily Stoic",
     author: "Ryan Holiday",
-    cover: "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=400&h=600&fit=crop",
     description: "366 daily meditations on wisdom, perseverance, and the art of living well.",
     timeRequired: 5,
     moods: ["focus", "inspiring", "quick-win"],
@@ -340,48 +320,3 @@ export const booksDatabase = [
     whyItFits: "Perfect daily ritual—one page, one insight, one action"
   }
 ];
-
-// Helper functions for filtering
-export const filterByMood = (books, mood) => {
-  return books.filter(book => book.moods.includes(mood));
-};
-
-export const filterByTime = (books, timeAvailable) => {
-  return books.filter(book => book.timeRequired <= timeAvailable);
-};
-
-export const filterByRoutineSlot = (books, slot) => {
-  return books.filter(book => book.routineSlots.includes(slot));
-};
-
-export const filterByFormat = (books, format) => {
-  return books.filter(book => book.format === format);
-};
-
-export const getRecommendation = (preferences) => {
-  let filtered = [...booksDatabase];
-
-  if (preferences.mood) {
-    filtered = filterByMood(filtered, preferences.mood);
-  }
-  
-  if (preferences.timeAvailable) {
-    filtered = filterByTime(filtered, preferences.timeAvailable);
-  }
-  
-  if (preferences.routineSlot) {
-    filtered = filterByRoutineSlot(filtered, preferences.routineSlot);
-  }
-  
-  if (preferences.format) {
-    filtered = filterByFormat(filtered, preferences.format);
-  }
-
-  // Return random book from filtered results
-  if (filtered.length > 0) {
-    return filtered[Math.floor(Math.random() * filtered.length)];
-  }
-  
-  // Fallback to any book if no matches
-  return booksDatabase[Math.floor(Math.random() * booksDatabase.length)];
-};
