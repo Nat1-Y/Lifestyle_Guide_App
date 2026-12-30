@@ -2,7 +2,7 @@
 
 ## Visual Application Flow
 
-image
+image -chart
 
 ``` chart
 ┌─────────────────────────────────────────────────────────────────┐
